@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeMaster Staff Portal — ดูย้อนหลัง & จัดการค่าย ม.1–ม.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --bg-surface-3: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #fb7185;
+      --accent-soft: rgba(225, 29, 72, 0.18);
+      --gold: #f59e0b;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(251, 113, 133, 0.45);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.light-mode {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-surface-3: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #be123c;
+      --accent-hover: #e11d48;
+      --accent-soft: rgba(190, 18, 60, 0.1);
+      --gold: #d97706;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(190, 18, 60, 0.35);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(245, 158, 11, 0.09), transparent 36%),
+        var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .camp-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #be123c;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-3);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--success);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .active-pill {
+      background: var(--bg-surface-3) !important;
+      color: #fff !important;
+      border-color: var(--border-strong) !important;
+    }
+
+    body.light-mode .active-pill {
+      background: #be123c !important;
+      color: #fff !important;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .history-group {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-pass {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .badge-fail {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .badge-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-surface-3);
+      color: var(--text-main);
+      border: 1px solid var(--accent-hover);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      z-index: 999;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:1.18rem; font-weight:700;">
+            <span>TypeMaster Staff Portal</span>
+            <span class="camp-tag">ดูย้อนหลัง & จัดการค่าย</span>
+          </div>
+          <div class="muted">ตรวจสอบย้อนหลังว่าใครอยู่กลุ่มไหน ได้คะแนนเท่าไหร่ • ค้นหาชื่อ/กลุ่ม • ตั้งเกณฑ์</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-sm" onclick="toggleTheme()">🌓</button>
+        <a href="./index.html" style="text-decoration:none;"><button type="button" class="btn-sm btn-gold">🏁 หน้าแข่งหลัก</button></a>
+        <button type="button" id="lockBtn" class="btn-sm hidden" onclick="lockStaff()">🔒 ล็อก</button>
+      </div>
+    </header>
+
+    <!-- PIN Gate -->
+    <div id="lockCard" class="card" style="max-width:420px; margin:32px auto; text-align:center;">
+      <h2 style="font-size:1.2rem; margin-bottom:6px;">เข้าสู่ระบบพี่สตาฟ</h2>
+      <p class="muted" style="margin-bottom:12px;">กรอกรหัส PIN (ค่าเริ่มต้น: 1234)</p>
+      <input id="pinBox" type="password" maxlength="8" placeholder="รหัส PIN" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') unlockStaff()" />
+      <button type="button" class="btn-primary" style="width:100%;" onclick="unlockStaff()">🔓 เข้าใช้งาน</button>
+    </div>
+
+    <!-- Staff Portal Content -->
+    <div id="portalBody" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="muted">กลุ่มที่แข่งแล้ว</div><div id="kTeams" class="kpi-val font-mono">0</div></div>
+        <div class="kpi-box"><div class="muted">ผู้เข้าแข่งขัน (คน)</div><div id="kPeople" class="kpi-val font-mono">0</div></div>
+        <div class="kpi-box"><div class="muted">อัตราผ่านเกณฑ์</div><div id="kPassRate" class="kpi-val font-mono" style="color:var(--success);">0%</div></div>
+        <div class="kpi-box"><div class="muted">กลุ่มสูงสุด</div><div id="kTop" class="kpi-val font-mono" style="color:var(--gold); font-size:1rem;">-</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="mByGroup" class="btn-sm active-pill" onclick="setMode('group')">📁 ดูย้อนหลังรายกลุ่ม</button>
+            <button type="button" id="mByPerson" class="btn-sm" onclick="setMode('person')">🔎 ค้นหารายบุคคล (ใครอยู่กลุ่มไหน)</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm btn-success" onclick="exportCSV()">📥 ส่งออก CSV</button>
+            <button type="button" class="btn-sm btn-danger" onclick="clearAll()">🗑️ ล้างคะแนนทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="qInput">ค้นหาชื่อน้อง หรือ ชื่อกลุ่ม</label>
+            <input id="qInput" type="text" placeholder="พิมพ์ชื่อหรือชื่อกลุ่ม..." oninput="renderHistory()" />
+          </div>
+          <div class="field">
+            <label for="fStatus">สถานะผ่านเกณฑ์</label>
+            <select id="fStatus" onchange="renderHistory()">
+              <option value="all">ทั้งหมด</option>
+              <option value="pass">เฉพาะคนที่ผ่านเกณฑ์</option>
+              <option value="fail">เฉพาะคนที่ไม่ผ่านเกณฑ์ (0 แต้ม)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fLang">ภาษาที่พิมพ์</label>
+            <select id="fLang" onchange="renderHistory()">
+              <option value="all">ทุกภาษา</option>
+              <option value="th">🇹🇭 ไทย</option>
+              <option value="en">🇬🇧 ENG</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="groupList"></div>
+        <div id="personList" class="table-wrap hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.05rem; margin-bottom:12px;">🔑 เปลี่ยนรหัส PIN ของพี่สตาฟ</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:460px;">
+          <input id="newPinBox" type="text" maxlength="8" placeholder="รหัส PIN ใหม่ (อย่างน้อย 4 ตัว)" style="flex:1;" />
+          <button type="button" class="btn-gold" onclick="saveNewPin()">บันทึก PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORE = {
+      settings: "tm_camp_settings_v1",
+      teams: "tm_camp_teams_v1",
+      ui: "tm_camp_ui_v1"
+    };
+
+    let settings = { pin: "1234", thMinWpm: 20, thMinAcc: 85, enMinWpm: 25, enMinAcc: 85 };
+    let teams = [];
+    let ui = { light: false };
+    let unlocked = false;
+    let mode = "group";
+
+    function loadData() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE.settings) || "null");
+        if (s && typeof s === "object") settings = { ...settings, ...s };
+      } catch {}
+      try {
+        const t = JSON.parse(localStorage.getItem(STORE.teams) || "[]");
+        if (Array.isArray(t)) teams = t;
+      } catch {}
+      try {
+        const u = JSON.parse(localStorage.getItem(STORE.ui) || "null");
+        if (u && typeof u === "object") ui = { ...ui, ...u };
+      } catch {}
+    }
+
+    function saveData() {
+      localStorage.setItem(STORE.settings, JSON.stringify(settings));
+      localStorage.setItem(STORE.teams, JSON.stringify(teams));
+      localStorage.setItem(STORE.ui, JSON.stringify(ui));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function toggleTheme() {
+      ui.light = !ui.light;
+      document.body.classList.toggle("light-mode", ui.light);
+      saveData();
+    }
+
+    function unlockStaff() {
+      loadData();
+      if (document.getElementById("pinBox").value.trim() === settings.pin) {
+        unlocked = true;
+        document.getElementById("pinBox").value = "";
+        syncView();
+        toast("เข้าสู่หน้าพี่สตาฟสำเร็จ");
+      } else {
+        toast("รหัส PIN ไม่ถูกต้อง");
+      }
+    }
+
+    function lockStaff() {
+      unlocked = false;
+      syncView();
+    }
+
+    function syncView() {
+      document.getElementById("lockCard").classList.toggle("hidden", unlocked);
+      document.getElementById("portalBody").classList.toggle("hidden", !unlocked);
+      document.getElementById("lockBtn").classList.toggle("hidden", !unlocked);
+      if (!unlocked) return;
+      renderKpis();
+      renderHistory();
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("mByGroup").classList.toggle("active-pill", m === "group");
+      document.getElementById("mByPerson").classList.toggle("active-pill", m === "person");
+      document.getElementById("groupList").classList.toggle("hidden", m !== "group");
+      document.getElementById("personList").classList.toggle("hidden", m !== "person");
+      renderHistory();
+    }
+
+    function renderKpis() {
+      document.getElementById("kTeams").textContent = teams.length;
+      let total = 0;
+      let pass = 0;
+      teams.forEach((t) => {
+        const ms = t.members || [];
+        total += ms.length;
+        pass += ms.filter((m) => m.passed).length;
+      });
+      document.getElementById("kPeople").textContent = total;
+      document.getElementById("kPassRate").textContent = total ? `${Math.round((pass / total) * 100)}%` : "0%";
+      if (!teams.length) {
+        document.getElementById("kTop").textContent = "-";
+      } else {
+        const top = [...teams].sort((a, b) => b.avgScore - a.avgScore)[0];
+        document.getElementById("kTop").textContent = `${top.teamName} (${Number(top.avgScore).toFixed(2)})`;
+      }
+    }
+
+    function passFilter(teamName, m) {
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const st = document.getElementById("fStatus").value;
+      const lg = document.getElementById("fLang").value;
+      if (q) {
+        const hitG = String(teamName || "").toLowerCase().includes(q);
+        const hitM = String(m.name || "").toLowerCase().includes(q);
+        if (!hitG && !hitM) return false;
+      }
+      if (st === "pass" && !m.passed) return false;
+      if (st === "fail" && m.passed) return false;
+      if (lg !== "all" && m.lang !== lg) return false;
+      return true;
+    }
+
+    function renderHistory() {
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const gWrap = document.getElementById("groupList");
+      const pWrap = document.getElementById("personList");
+
+      if (!teams.length) {
+        gWrap.innerHTML = `<div class="muted" style="text-align:center; padding:20px;">ยังไม่มีประวัติการแข่งขันย้อนหลัง</div>`;
+        pWrap.innerHTML = `<div class="muted" style="text-align:center; padding:20px;">ยังไม่มีประวัติการแข่งขันย้อนหลัง</div>`;
+        return;
+      }
+
+      if (mode === "group") {
+        const list = teams.filter((t) => {
+          const hitG = q ? String(t.teamName || "").toLowerCase().includes(q) : false;
+          return hitG || (t.members || []).some((m) => passFilter(t.teamName, m));
+        });
+        if (!list.length) {
+          gWrap.innerHTML = `<div class="muted" style="text-align:center; padding:18px;">ไม่พบข้อมูลที่ค้นหา</div>`;
+          return;
+        }
+        gWrap.innerHTML = list.map((t) => {
+          const ms = (t.members || []).filter((m) => {
+            if (!q) return passFilter(t.teamName, m);
+            return String(t.teamName || "").toLowerCase().includes(q) || passFilter(t.teamName, m);
+          });
+          return `
+            <div class="history-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <div>
+                  <strong>🏷️ ${esc(t.teamName)}</strong>
+                  <span class="muted"> • ${esc(t.timestamp || "")} • ผ่าน ${t.passedCount}/${t.memberCount}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="font-mono" style="color:var(--gold); font-weight:700;">เฉลี่ย: ${Number(t.avgScore).toFixed(2)}</span>
+                  <button type="button" class="btn-sm btn-danger" onclick="delTeam('${t.id}')">ลบ</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ลำดับ</th><th>ชื่อ</th><th>ภาษา</th><th>WPM</th><th>แม่นยำ</th><th>ผล</th><th>แต้ม</th></tr></thead>
+                  <tbody>
+                    ${ms.map((m) => `
+                      <tr>
+                        <td>คนที่ ${m.order}</td>
+                        <td><strong>${esc(m.name)}</strong></td>
+                        <td>${m.lang === "th" ? "🇹🇭 ไทย" : "🇬🇧 ENG"}</td>
+                        <td class="font-mono">${m.wpm}</td>
+                        <td class="font-mono">${m.accuracy ?? m.acc ?? 0}%</td>
+                        <td>${m.passed ? `<span class="badge badge-pass">ผ่าน</span>` : `<span class="badge badge-fail">0 แต้ม</span>`}</td>
+                        <td class="font-mono"><strong>${Number(m.score).toFixed(2)}</strong></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        const rows = [];
+        teams.forEach((t) => {
+          (t.members || []).forEach((m) => {
+            if (passFilter(t.teamName, m)) {
+              rows.push({
+                name: m.name,
+                group: t.teamName,
+                order: m.order,
+                lang: m.lang,
+                wpm: m.wpm,
+                acc: m.accuracy ?? m.acc ?? 0,
+                passed: m.passed,
+                score: m.score,
+                avg: t.avgScore,
+                time: t.timestamp || ""
+              });
+            }
+          });
+        });
+        if (!rows.length) {
+          pWrap.innerHTML = `<div class="muted" style="text-align:center; padding:18px;">ไม่พบรายชื่อที่ค้นหา</div>`;
+          return;
+        }
+        pWrap.innerHTML = `
+          <table>
+            <thead><tr><th>ชื่อ</th><th>อยู่กลุ่มไหน</th><th>คนที่</th><th>ภาษา</th><th>WPM</th><th>แม่นยำ</th><th>ผล</th><th>แต้ม</th><th>เฉลี่ยกลุ่ม</th><th>เวลา</th></tr></thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <td><strong>${esc(r.name)}</strong></td>
+                  <td><span class="badge badge-active">${esc(r.group)}</span></td>
+                  <td>คนที่ ${r.order}</td>
+                  <td>${r.lang === "th" ? "🇹🇭 ไทย" : "🇬🇧 ENG"}</td>
+                  <td class="font-mono">${r.wpm}</td>
+                  <td class="font-mono">${r.acc}%</td>
+                  <td>${r.passed ? `<span class="badge badge-pass">ผ่าน</span>` : `<span class="badge badge-fail">0 แต้ม</span>`}</td>
+                  <td class="font-mono"><strong>${Number(r.score).toFixed(2)}</strong></td>
+                  <td class="font-mono" style="color:var(--gold);">${Number(r.avg).toFixed(2)}</td>
+                  <td class="muted">${esc(r.time)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function delTeam(id) {
+      teams = teams.filter((t) => t.id !== id);
+      saveData();
+      renderKpis();
+      renderHistory();
+      toast("ลบกลุ่มแล้ว");
+    }
+
+    function clearAll() {
+      if (!confirm("ยืนยันล้างคะแนนทั้งหมดใช่หรือไม่?")) return;
+      teams = [];
+      saveData();
+      renderKpis();
+      renderHistory();
+      toast("ล้างคะแนนทั้งหมดแล้ว");
+    }
+
+    function saveNewPin() {
+      const p = document.getElementById("newPinBox").value.trim();
+      if (p.length < 4) {
+        toast("กรอกรหัส PIN อย่างน้อย 4 ตัวครับ");
+        return;
+      }
+      settings.pin = p;
+      document.getElementById("newPinBox").value = "";
+      saveData();
+      toast(`เปลี่ยนรหัส PIN เป็น "${p}" แล้ว`);
+    }
+
+    function exportCSV() {
+      if (!teams.length) {
+        toast("ยังไม่มีคะแนนสำหรับส่งออกครับ");
+        return;
+      }
+      const rows = [["กลุ่ม", "เฉลี่ยกลุ่ม", "คนที่", "ชื่อ", "ภาษา", "WPM", "แม่นยำ", "ผ่านเกณฑ์", "แต้ม", "เวลา"]];
+      teams.forEach((t) => {
+        (t.members || []).forEach((m) => {
+          rows.push([t.teamName, t.avgScore, m.order, m.name, m.lang, m.wpm, m.accuracy ?? m.acc ?? 0, m.passed ? "PASS" : "FAIL", m.score, t.timestamp || ""]);
+        });
+      });
+      const csv = "﻿" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "staff-history.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    loadData();
+    if (ui.light) document.body.classList.add("light-mode");
+  </script>
+</body>
+</html>

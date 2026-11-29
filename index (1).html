@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeMaster TH/EN — แข่งขันพิมพ์ดีด (Camp M.1–M.6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --bg-surface-3: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #fb7185;
+      --accent-soft: rgba(225, 29, 72, 0.18);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(251, 113, 133, 0.45);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.light-mode {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --bg-surface-3: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #be123c;
+      --accent-hover: #e11d48;
+      --accent-soft: rgba(190, 18, 60, 0.1);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(190, 18, 60, 0.35);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(245, 158, 11, 0.09), transparent 36%),
+        var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .font-display {
+      font-family: 'Chakra Petch', 'IBM Plex Sans Thai', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', 'IBM Plex Sans Thai', monospace;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .camp-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #be123c;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-3);
+      transform: translateY(-1px);
+    }
+
+    .btn-staff {
+      background: rgba(159, 18, 57, 0.25);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: #fda4af;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--success);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .active-pill {
+      background: var(--bg-surface-3) !important;
+      color: #fff !important;
+      border-color: var(--border-strong) !important;
+    }
+
+    body.light-mode .active-pill {
+      background: #be123c !important;
+      color: #fff !important;
+    }
+
+    .active-lang {
+      background: var(--bg-surface-3) !important;
+      color: #fff !important;
+      border-color: var(--accent) !important;
+    }
+
+    body.light-mode .active-lang {
+      background: #be123c !important;
+      color: #fff !important;
+    }
+
+    /* Threshold Bar Card */
+    .threshold-card {
+      background: linear-gradient(90deg, rgba(136, 19, 55, 0.22), rgba(30, 41, 59, 0.55));
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .threshold-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .t-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      margin-bottom: 20px;
+    }
+
+    .card-head h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .card-head p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .req {
+      color: var(--accent-hover);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-hover);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: var(--bg-surface-2);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .seg-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-surface-2);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .seg-group-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-surface-2);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .seg-group button,
+    .seg-group-4 button,
+    .seg-group-3 button {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    /* Member Row */
+    .member-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #be123c;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .member-row input {
+      flex: 1 1 220px;
+      background: var(--bg-surface);
+      padding: 9px 12px;
+    }
+
+    .lang-pair {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .start-btn-wide {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      border-radius: var(--radius-md);
+      margin-top: 10px;
+    }
+
+    /* Relay & Typing UI */
+    .relay-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .relay-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .relay-box.active {
+      border-color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    .relay-box.pass {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--success-soft);
+    }
+
+    .relay-box.fail {
+      border-color: rgba(244, 63, 94, 0.45);
+      background: var(--danger-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-pass {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .badge-fail {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .badge-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .badge-wait {
+      background: var(--bg-surface-3);
+      color: var(--text-muted);
+    }
+
+    .ready-panel {
+      text-align: center;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .hud-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hud-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .hud-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .word-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .target-word {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .c-ok {
+      color: var(--success);
+    }
+
+    .c-bad {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 4px;
+    }
+
+    .c-wait {
+      color: var(--text-muted);
+    }
+
+    .next-list {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .next-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .type-input {
+      width: 100%;
+      font-size: 1.2rem !important;
+      text-align: center;
+      padding: 13px 16px !important;
+      border: 2px solid var(--border-strong) !important;
+      border-radius: var(--radius-md) !important;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-surface-3);
+      color: var(--text-main);
+      border: 1px solid var(--accent-hover);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      z-index: 999;
+      font-weight: 600;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⌨️</div>
+        <div>
+          <div class="brand-title">
+            <span>TypeMaster</span>
+            <span class="camp-tag">CAMP M.1–M.6</span>
+          </div>
+          <div class="brand-sub">ระบบแข่งขันพิมพ์ดีดแบบกลุ่มผลัด (Team Relay)</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-sm btn-staff" onclick="openView('staff')">👤 สำหรับพี่สตาฟ</button>
+        <button type="button" id="soundBtn" class="btn-sm" onclick="toggleSound()">🔊</button>
+        <button type="button" id="themeBtn" class="btn-sm" onclick="toggleTheme()">☀️</button>
+        <button type="button" class="btn-sm btn-gold" onclick="openView('leaderboard')">🏆 อันดับ & สถิติ</button>
+      </div>
+    </header>
+
+    <!-- Threshold Banner -->
+    <div id="thresholdBar" class="threshold-card">
+      <div class="threshold-badges">
+        <span style="color:#fda4af; font-weight:700;">🚩 เกณฑ์ผ่านขั้นต่ำ (ไม่ผ่าน = 0 แต้ม):</span>
+        <span class="t-chip" id="thBadge">🇹🇭 ไทย: ≥ 20 WPM | แม่นยำ ≥ 85% • 🇬🇧 อังกฤษ: ≥ 25 WPM | แม่นยำ ≥ 85%</span>
+      </div>
+      <span class="muted">คะแนนกลุ่ม = ค่าเฉลี่ยสมาชิกทุกคน</span>
+    </div>
+
+    <!-- VIEW 1: REGISTRATION & RELAY -->
+    <section id="view-setup">
+      <div id="regCard" class="card">
+        <div class="card-head">
+          <h2>👥 ลงทะเบียนกลุ่มเข้าแข่งขัน</h2>
+          <p>กรอกชื่อกลุ่ม รายชื่อสมาชิก และเลือกภาษาที่ถนัดของแต่ละคน (สามารถเปลี่ยนภาษาได้อีกทีก่อนเริ่มพิมพ์ของแต่ละคน)</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="field">
+            <label for="groupName">ชื่อกลุ่ม / หมายเลขกลุ่ม <span class="req">*</span></label>
+            <input id="groupName" type="text" placeholder="🚩 เช่น กลุ่มที่ 1 หรือ ทีมเลือดหมู" />
+          </div>
+
+          <div class="field">
+            <label>จำนวนสมาชิกในกลุ่ม</label>
+            <div class="seg-group">
+              <button type="button" id="btnSize3" class="active-pill" onclick="setSize(3)">👥 3 คน</button>
+              <button type="button" id="btnSize4" onclick="setSize(4)">👥 4 คน</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <label style="margin:0;">รายชื่อสมาชิก & ภาษาที่เลือกแข่งรายบุคคล <span class="req">*</span></label>
+          <span class="muted">เลือก TH หรือ GB แยกได้อิสระทุกคน</span>
+        </div>
+
+        <div id="memberInputs"></div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="field">
+            <label>ตั้งค่าระดับคำศัพท์</label>
+            <div class="seg-group-4" id="diffSeg">
+              <button type="button" data-diff="easy" onclick="setDiff('easy')">ง่าย</button>
+              <button type="button" data-diff="medium" onclick="setDiff('medium')">กลาง</button>
+              <button type="button" data-diff="hard" onclick="setDiff('hard')">ยาก</button>
+              <button type="button" data-diff="mixed" class="active-pill" onclick="setDiff('mixed')">ผสม</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>และเวลาแข่งขันต่อคน</label>
+            <div class="seg-group-3" id="durSeg">
+              <button type="button" data-dur="30" onclick="setDur(30)">30s</button>
+              <button type="button" data-dur="60" class="active-pill" onclick="setDur(60)">60s</button>
+              <button type="button" data-dur="120" onclick="setDur(120)">120s</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary start-btn-wide" onclick="startRelay()">
+          🚀 เริ่มการแข่งขันของกลุ่ม!
+        </button>
+      </div>
+
+      <!-- Active Relay Stage -->
+      <div id="relayCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1.15rem;">กลุ่ม: <span id="relayGroupTitle" style="color:var(--accent-hover);"></span></h2>
+            <div class="muted" id="relaySubInfo"></div>
+          </div>
+          <button type="button" class="btn-sm btn-danger" onclick="cancelRelay()">ยกเลิกรอบกลุ่มนี้</button>
+        </div>
+
+        <div id="relayStrip" class="relay-strip"></div>
+
+        <!-- Ready Screen -->
+        <div id="readyScreen" class="ready-panel">
+          <div class="badge badge-active" id="readyBadge">คนที่ 1</div>
+          <h3 id="readyName" style="font-size:1.4rem; margin-top:8px;"></h3>
+          <p class="muted" style="margin-top:4px;">เลือกภาษาที่ต้องการพิมพ์ในรอบของตัวเองได้เลย</p>
+
+          <div style="display:flex; gap:10px; justify-content:center; margin:16px 0;">
+            <button type="button" id="rLangTh" onclick="setReadyLang('th')">🇹🇭 TH ไทย</button>
+            <button type="button" id="rLangEn" onclick="setReadyLang('en')">🇬🇧 GB ENG</button>
+          </div>
+
+          <div id="readyGoalText" class="muted" style="margin-bottom:16px;"></div>
+          <button type="button" class="btn-primary" style="padding:11px 26px;" onclick="startTypingTurn()">
+            ⏱️ พร้อมแล้ว เริ่มจับเวลา
+          </button>
+        </div>
+
+        <!-- Typing Screen -->
+        <div id="typingScreen" class="hidden">
+          <div class="hud-grid">
+            <div class="hud-box">
+              <div class="muted">เวลาคงเหลือ</div>
+              <div id="hudTime" class="hud-val font-mono" style="color:var(--gold);">60s</div>
+            </div>
+            <div class="hud-box">
+              <div class="muted">WPM</div>
+              <div id="hudWpm" class="hud-val font-mono">0</div>
+            </div>
+            <div class="hud-box">
+              <div class="muted">ความแม่นยำ</div>
+              <div id="hudAcc" class="hud-val font-mono">100%</div>
+            </div>
+            <div class="hud-box">
+              <div class="muted">คำถูก / คลังเหลือ</div>
+              <div id="hudWords" class="hud-val font-mono">0 / 0</div>
+            </div>
+          </div>
+
+          <div class="word-box">
+            <div class="muted" id="wordMeta" style="margin-bottom:8px;"></div>
+            <div id="targetWord" class="target-word"></div>
+            <div id="nextWords" class="next-list"></div>
+          </div>
+
+          <input
+            id="typeBox"
+            type="text"
+            class="type-input font-mono"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="พิมพ์คำด้านบนแล้วกด Spacebar..."
+          />
+        </div>
+
+        <!-- Member Result Screen -->
+        <div id="memberResultScreen" class="hidden" style="text-align:center; padding:18px 8px;">
+          <div id="mResultBadge" style="margin-bottom:8px;"></div>
+          <h3 id="mResultTitle" style="font-size:1.3rem; margin-bottom:12px;"></h3>
+          <div class="hud-grid" style="max-width:720px; margin:0 auto 14px;">
+            <div class="hud-box"><div class="muted">WPM</div><div id="mWpm" class="hud-val font-mono">0</div></div>
+            <div class="hud-box"><div class="muted">แม่นยำ</div><div id="mAcc" class="hud-val font-mono">0%</div></div>
+            <div class="hud-box"><div class="muted">คำถูก</div><div id="mWords" class="hud-val font-mono">0</div></div>
+            <div class="hud-box"><div class="muted">แต้มที่ได้</div><div id="mScore" class="hud-val font-mono" style="color:var(--accent-hover);">0</div></div>
+          </div>
+          <p id="mResultDesc" class="muted" style="margin-bottom:16px;"></p>
+          <button type="button" id="btnNextTurn" class="btn-primary" onclick="nextTurnOrFinish()">ถัดไป</button>
+        </div>
+
+        <!-- Final Group Score Screen -->
+        <div id="groupSummaryScreen" class="hidden">
+          <div class="threshold-card" style="flex-direction:column; align-items:flex-start;">
+            <h3 style="font-size:1.25rem;">🏆 สรุปคะแนนเฉลี่ยกลุ่ม: <span id="sumGroupName"></span></h3>
+            <div id="sumFormula" class="muted"></div>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--gold); margin-top:4px;">
+              คะแนนเฉลี่ย: <span id="sumAvg" class="font-mono">0.00</span> แต้ม
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ลำดับ</th>
+                  <th>ชื่อสมาชิก</th>
+                  <th>ภาษา</th>
+                  <th>WPM</th>
+                  <th>แม่นยำ</th>
+                  <th>ผลเกณฑ์</th>
+                  <th>แต้ม</th>
+                </tr>
+              </thead>
+              <tbody id="sumTableBody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="backToRegistration()">➕ สมัครกลุ่มถัดไป</button>
+            <button type="button" class="btn-gold" onclick="openView('leaderboard')">🏆 ดูตารางอันดับ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEADERBOARD -->
+    <section id="view-leaderboard" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;">🏆 ตารางอันดับกลุ่ม & ผู้ทำคะแนนสูงสุด (ที่ผ่านเกณฑ์)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm" onclick="openView('setup')">← กลับหน้าแข่ง</button>
+            <button type="button" class="btn-sm btn-success" onclick="exportCsv()">📥 CSV</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button type="button" id="lbBtnTeams" class="btn-sm active-pill" onclick="switchLbTab('teams')">อันดับกลุ่ม (เฉลี่ยสูงสุด)</button>
+          <button type="button" id="lbBtnSolo" class="btn-sm" onclick="switchLbTab('solo')">รายบุคคลสูงสุด (ผ่านเกณฑ์)</button>
+        </div>
+
+        <div id="lbTeamsWrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ชื่อกลุ่ม</th>
+                <th>สมาชิก</th>
+                <th>ผ่านเกณฑ์</th>
+                <th>แต้มรวม</th>
+                <th>คะแนนเฉลี่ย</th>
+                <th>เวลา</th>
+              </tr>
+            </thead>
+            <tbody id="lbTeamsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="lbSoloWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>ชื่อ</th>
+                <th>กลุ่ม</th>
+                <th>ภาษา</th>
+                <th>WPM</th>
+                <th>แม่นยำ</th>
+                <th>แต้ม</th>
+              </tr>
+            </thead>
+            <tbody id="lbSoloBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STAFF QUICK PANEL -->
+    <section id="view-staff" class="hidden">
+      <div id="staffAuthBox" class="card" style="max-width:420px; margin:20px auto; text-align:center;">
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">👤 เข้าสู่ระบบสำหรับพี่สตาฟ</h2>
+        <p class="muted" style="margin-bottom:12px;">กรอกรหัส PIN (ค่าเริ่มต้น: 1234)</p>
+        <input id="staffPin" type="password" maxlength="8" placeholder="รหัส PIN" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') checkStaffPin()" />
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary" style="flex:1;" onclick="checkStaffPin()">ยืนยัน PIN</button>
+          <button type="button" onclick="openView('setup')">กลับ</button>
+        </div>
+      </div>
+
+      <div id="staffControls" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;">⚙️ ตั้งค่าเกณฑ์ผ่าน & คำศัพท์ค่าย (พี่สตาฟ)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="./staff.html" style="text-decoration:none;"><button type="button" class="btn-sm btn-gold">📜 เปิดหน้าดูย้อนหลังแยก (staff.html)</button></a>
+            <button type="button" class="btn-sm" onclick="openView('setup')">กลับหน้าแข่ง</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field">
+            <label>🇹🇭 เกณฑ์ไทย (WPM ขั้นต่ำ / แม่นยำ %)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="setThWpm" type="number" min="1" max="200" />
+              <input id="setThAcc" type="number" min="1" max="100" />
+            </div>
+          </div>
+          <div class="field">
+            <label>🇬🇧 เกณฑ์อังกฤษ (WPM ขั้นต่ำ / แม่นยำ %)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="setEnWpm" type="number" min="1" max="200" />
+              <input id="setEnAcc" type="number" min="1" max="100" />
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="saveThresholds()">💾 บันทึกเกณฑ์ผ่าน</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="addWordLang">เพิ่มคำศัพท์ค่าย (ภาษา)</label>
+            <select id="addWordLang">
+              <option value="th">ไทย (TH)</option>
+              <option value="en">อังกฤษ (EN)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="addWordDiff">ระดับความยาก</label>
+            <select id="addWordDiff">
+              <option value="easy">ง่าย</option>
+              <option value="medium">กลาง</option>
+              <option value="hard">ยาก</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <input id="addWordText" type="text" placeholder="พิมพ์คำศัพท์ คั่นด้วยจุลภาค เช่น ค่ายคอม, ฐานที่ 1, code" />
+        </div>
+        <button type="button" class="btn-sm btn-success" onclick="addCampWord()">➕ เพิ่มคำศัพท์</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DICT = {
+      th: {
+        easy: ["บ้าน", "น้ำ", "ฟ้า", "ดิน", "ลม", "ไฟ", "ดาว", "เดือน", "ต้นไม้", "ดอกไม้", "โรงเรียน", "หนังสือ", "สมุด", "ดินสอ", "เพื่อน", "ครู", "วิ่ง", "เดิน", "อ่าน", "เขียน"],
+        medium: ["คอมพิวเตอร์", "โปรแกรม", "เทคโนโลยี", "เครือข่าย", "ข้อมูล", "แป้นพิมพ์", "วิทยาศาสตร์", "คณิตศาสตร์", "นวัตกรรม", "ทำงานเป็นทีม", "สร้างสรรค์", "แก้ปัญหา"],
+        hard: ["วิศวกรรมคอมพิวเตอร์", "ปัญญาประดิษฐ์", "โครงสร้างข้อมูล", "วิทยาการคำนวณ", "อุณหพลศาสตร์", "แม่เหล็กไฟฟ้า", "ความหลากหลายทางชีวภาพ", "การบริหารจัดการ"]
+      },
+      en: {
+        easy: ["cat", "dog", "sun", "moon", "star", "tree", "book", "pen", "run", "jump", "read", "write", "code", "data", "team", "camp"],
+        medium: ["computer", "keyboard", "monitor", "program", "network", "science", "physics", "project", "student", "practice", "improve", "target"],
+        hard: ["algorithm", "architecture", "optimization", "encryption", "microcontroller", "automation", "thermodynamics", "electromagnetism"]
+      }
+    };
+
+    const STORE = {
+      settings: "tm_camp_settings_v1",
+      teams: "tm_camp_teams_v1",
+      words: "tm_camp_custom_words_v1",
+      ui: "tm_camp_ui_v1"
+    };
+
+    let settings = {
+      pin: "1234",
+      thMinWpm: 20,
+      thMinAcc: 85,
+      enMinWpm: 25,
+      enMinAcc: 85,
+      defaultDuration: 60,
+      scoringMode: "wpm_x_acc"
+    };
+
+    let teams = [];
+    let customWords = [];
+    let ui = { sound: true, light: false };
+
+    let teamSize = 3;
+    let memberLangs = ["th", "th", "th", "en"];
+    let selectedDiff = "mixed";
+    let selectedDur = 60;
+
+    let relay = null;
+    let timerId = null;
+    let turn = null;
+    let synth = null;
+
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE.settings) || "null");
+        if (s && typeof s === "object") settings = { ...settings, ...s };
+      } catch {}
+      try {
+        const t = JSON.parse(localStorage.getItem(STORE.teams) || "[]");
+        if (Array.isArray(t)) teams = t;
+      } catch {}
+      try {
+        const w = JSON.parse(localStorage.getItem(STORE.words) || "[]");
+        if (Array.isArray(w)) customWords = w;
+      } catch {}
+      try {
+        const u = JSON.parse(localStorage.getItem(STORE.ui) || "null");
+        if (u && typeof u === "object") ui = { ...ui, ...u };
+      } catch {}
+    }
+
+    function persist() {
+      localStorage.setItem(STORE.settings, JSON.stringify(settings));
+      localStorage.setItem(STORE.teams, JSON.stringify(teams));
+      localStorage.setItem(STORE.words, JSON.stringify(customWords));
+      localStorage.setItem(STORE.ui, JSON.stringify(ui));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function playClick(bad = false) {
+      if (!ui.sound || !window.Tone) return;
+      try {
+        if (Tone.context.state !== "running") Tone.start();
+        if (!synth) {
+          synth = new Tone.Synth({
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.002, decay: 0.03, sustain: 0, release: 0.02 }
+          }).toDestination();
+        }
+        synth.triggerAttackRelease(bad ? "C3" : "G5", "32n");
+      } catch {}
+    }
+
+    function toggleSound() {
+      ui.sound = !ui.sound;
+      document.getElementById("soundBtn").textContent = ui.sound ? "🔊" : "🔇";
+      persist();
+    }
+
+    function toggleTheme() {
+      ui.light = !ui.light;
+      document.body.classList.toggle("light-mode", ui.light);
+      document.getElementById("themeBtn").textContent = ui.light ? "🌙" : "☀️";
+      persist();
+    }
+
+    function openView(name) {
+      ["setup", "leaderboard", "staff"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      if (name === "leaderboard") renderLeaderboard();
+      if (name === "staff") {
+        document.getElementById("setThWpm").value = settings.thMinWpm;
+        document.getElementById("setThAcc").value = settings.thMinAcc;
+        document.getElementById("setEnWpm").value = settings.enMinWpm;
+        document.getElementById("setEnAcc").value = settings.enMinAcc;
+      }
+    }
+
+    function renderThresholdBar() {
+      document.getElementById("thBadge").textContent =
+        `🇹🇭 ไทย: ≥ ${settings.thMinWpm} WPM | แม่นยำ ≥ ${settings.thMinAcc}% • 🇬🇧 อังกฤษ: ≥ ${settings.enMinWpm} WPM | แม่นยำ ≥ ${settings.enMinAcc}%`;
+    }
+
+    function setSize(n) {
+      const names = [0, 1, 2, 3].map((i) => {
+        const el = document.getElementById("mName_" + i);
+        return el ? el.value : "";
+      });
+      teamSize = n;
+      document.getElementById("btnSize3").classList.toggle("active-pill", n === 3);
+      document.getElementById("btnSize4").classList.toggle("active-pill", n === 4);
+      renderMemberInputs(names);
+    }
+
+    function setMemberLang(idx, lang) {
+      memberLangs[idx] = lang;
+      const names = [0, 1, 2, 3].map((i) => {
+        const el = document.getElementById("mName_" + i);
+        return el ? el.value : "";
+      });
+      renderMemberInputs(names);
+    }
+
+    function renderMemberInputs(names = ["", "", "", ""]) {
+      const wrap = document.getElementById("memberInputs");
+      wrap.innerHTML = "";
+      for (let i = 0; i < teamSize; i++) {
+        const lang = memberLangs[i] || "th";
+        const row = document.createElement("div");
+        row.className = "member-row";
+        row.innerHTML = `
+          <span class="num-circle">${i + 1}</span>
+          <input id="mName_${i}" type="text" placeholder="ชื่อเล่น / ชื่อจริง คนที่ ${i + 1}" value="${esc(names[i] || "")}" />
+          <div class="lang-pair">
+            <button type="button" class="btn-sm ${lang === "th" ? "active-lang" : ""}" onclick="setMemberLang(${i}, 'th')">🇹🇭 TH ไทย</button>
+            <button type="button" class="btn-sm ${lang === "en" ? "active-lang" : ""}" onclick="setMemberLang(${i}, 'en')">🇬🇧 GB ENG</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      }
+    }
+
+    function setDiff(diff) {
+      selectedDiff = diff;
+      document.querySelectorAll("#diffSeg button").forEach((b) => {
+        b.classList.toggle("active-pill", b.dataset.diff === diff);
+      });
+    }
+
+    function setDur(dur) {
+      selectedDur = dur;
+      document.querySelectorAll("#durSeg button").forEach((b) => {
+        b.classList.toggle("active-pill", Number(b.dataset.dur) === dur);
+      });
+    }
+
+    function buildPool(lang, diff) {
+      const bank = DICT[lang] || DICT.th;
+      let list = diff === "mixed" ? [...bank.easy, ...bank.medium, ...bank.hard] : [...(bank[diff] || bank.medium)];
+      customWords.forEach((w) => {
+        if (w.lang === lang && (diff === "mixed" || w.difficulty === diff)) list.push(w.word);
+      });
+      const uniq = Array.from(new Set(list));
+      for (let i = uniq.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [uniq[i], uniq[j]] = [uniq[j], uniq[i]];
+      }
+      return uniq;
+    }
+
+    function startRelay() {
+      const groupName = document.getElementById("groupName").value.trim();
+      if (!groupName) {
+        toast("กรุณากรอกชื่อกลุ่มก่อนครับ");
+        return;
+      }
+
+      const members = [];
+      for (let i = 0; i < teamSize; i++) {
+        const el = document.getElementById("mName_" + i);
+        const name = el ? el.value.trim() : "";
+        if (!name) {
+          toast(`กรุณากรอกชื่อคนที่ ${i + 1} ให้ครบครับ`);
+          return;
+        }
+        members.push({
+          order: i + 1,
+          name,
+          lang: memberLangs[i] || "th",
+          done: false,
+          passed: false,
+          wpm: 0,
+          acc: 0,
+          correctWords: 0,
+          score: 0
+        });
+      }
+
+      relay = {
+        groupName,
+        diff: selectedDiff,
+        dur: selectedDur,
+        idx: 0,
+        members
+      };
+
+      document.getElementById("regCard").classList.add("hidden");
+      document.getElementById("relayCard").classList.remove("hidden");
+      document.getElementById("relayGroupTitle").textContent = groupName;
+      document.getElementById("relaySubInfo").textContent =
+        `${teamSize} คน • ระดับ: ${selectedDiff} • เวลาคนละ ${selectedDur} วินาที`;
+
+      showReadyScreen();
+    }
+
+    function cancelRelay() {
+      clearInterval(timerId);
+      relay = null;
+      turn = null;
+      document.getElementById("relayCard").classList.add("hidden");
+      document.getElementById("regCard").classList.remove("hidden");
+    }
+
+    function renderRelayStrip() {
+      const strip = document.getElementById("relayStrip");
+      strip.innerHTML = relay.members.map((m, i) => {
+        let cls = "relay-box";
+        let badge = `<span class="badge badge-wait">รอคิว</span>`;
+        if (i === relay.idx && !m.done) {
+          cls += " active";
+          badge = `<span class="badge badge-active">กำลังแข่ง</span>`;
+        } else if (m.done) {
+          if (m.passed) {
+            cls += " pass";
+            badge = `<span class="badge badge-pass">ผ่าน (${m.score.toFixed(1)})</span>`;
+          } else {
+            cls += " fail";
+            badge = `<span class="badge badge-fail">0 แต้ม</span>`;
+          }
+        }
+        return `
+          <div class="${cls}">
+            <div style="display:flex; justify-content:space-between; gap:6px;">
+              <strong>คนที่ ${m.order}: ${esc(m.name)}</strong>
+              ${badge}
+            </div>
+            <div class="muted">${m.lang === "th" ? "🇹🇭 ไทย" : "🇬🇧 ENG"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showReadyScreen() {
+      renderRelayStrip();
+      const m = relay.members[relay.idx];
+      document.getElementById("readyScreen").classList.remove("hidden");
+      document.getElementById("typingScreen").classList.add("hidden");
+      document.getElementById("memberResultScreen").classList.add("hidden");
+      document.getElementById("groupSummaryScreen").classList.add("hidden");
+
+      document.getElementById("readyBadge").textContent = `คนที่ ${m.order} / ${relay.members.length}`;
+      document.getElementById("readyName").textContent = m.name;
+      updateReadyLangUi(m.lang);
+    }
+
+    function setReadyLang(lang) {
+      relay.members[relay.idx].lang = lang;
+      renderRelayStrip();
+      updateReadyLangUi(lang);
+    }
+
+    function updateReadyLangUi(lang) {
+      document.getElementById("rLangTh").classList.toggle("active-lang", lang === "th");
+      document.getElementById("rLangEn").classList.toggle("active-lang", lang === "en");
+      const wpm = lang === "th" ? settings.thMinWpm : settings.enMinWpm;
+      const acc = lang === "th" ? settings.thMinAcc : settings.enMinAcc;
+      document.getElementById("readyGoalText").textContent =
+        `เกณฑ์ผ่าน (${lang === "th" ? "ไทย" : "อังกฤษ"}): ≥ ${wpm} WPM และแม่นยำ ≥ ${acc}%`;
+    }
+
+    function startTypingTurn() {
+      const m = relay.members[relay.idx];
+      turn = {
+        lang: m.lang,
+        dur: relay.dur,
+        left: relay.dur,
+        pool: buildPool(m.lang, relay.diff),
+        seen: new Set(),
+        word: "",
+        correctWords: 0,
+        typedChars: 0,
+        okChars: 0
+      };
+      nextWord();
+
+      document.getElementById("readyScreen").classList.add("hidden");
+      document.getElementById("typingScreen").classList.remove("hidden");
+
+      const minWpm = m.lang === "th" ? settings.thMinWpm : settings.enMinWpm;
+      const minAcc = m.lang === "th" ? settings.thMinAcc : settings.enMinAcc;
+      document.getElementById("wordMeta").textContent =
+        `${m.lang === "th" ? "🇹🇭 ภาษาไทย" : "🇬🇧 ภาษาอังกฤษ"} • เกณฑ์ผ่าน ≥ ${minWpm} WPM & ≥ ${minAcc}%`;
+
+      const box = document.getElementById("typeBox");
+      box.value = "";
+      box.focus();
+      drawWord("");
+      updateHud();
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        turn.left -= 1;
+        updateHud();
+        if (turn.left <= 0) endTurn();
+      }, 1000);
+    }
+
+    function nextWord() {
+      let w = null;
+      while (turn.pool.length > 0) {
+        const cand = turn.pool.pop();
+        if (!turn.seen.has(cand)) {
+          w = cand;
+          turn.seen.add(cand);
+          break;
+        }
+      }
+      if (!w) {
+        turn.pool = buildPool(turn.lang, relay.diff).filter((x) => x !== turn.word);
+        turn.seen.clear();
+        w = turn.pool.pop() || "จบ";
+        turn.seen.add(w);
+      }
+      turn.word = w;
+    }
+
+    function drawWord(val) {
+      const target = turn.word || "";
+      const len = Math.max(target.length, val.length);
+      let html = "";
+      for (let i = 0; i < len; i++) {
+        const tc = target[i];
+        const uc = val[i];
+        if (uc === undefined) html += `<span class="c-wait">${esc(tc || "")}</span>`;
+        else if (tc === uc) html += `<span class="c-ok">${esc(tc)}</span>`;
+        else html += `<span class="c-bad">${esc(tc !== undefined ? tc : uc)}</span>`;
+      }
+      document.getElementById("targetWord").innerHTML = html;
+
+      const up = [];
+      for (let i = 1; i <= Math.min(4, turn.pool.length); i++) {
+        up.push(turn.pool[turn.pool.length - i]);
+      }
+      document.getElementById("nextWords").innerHTML = up.map((x) => `<span class="next-pill">${esc(x)}</span>`).join("");
+    }
+
+    function submitWord(word) {
+      const target = turn.word;
+      turn.typedChars += Math.max(target.length, word.length);
+      let ok = 0;
+      for (let i = 0; i < Math.min(target.length, word.length); i++) {
+        if (target[i] === word[i]) ok++;
+      }
+      turn.okChars += ok;
+      if (word === target) {
+        turn.correctWords += 1;
+        playClick(false);
+      } else {
+        playClick(true);
+      }
+      nextWord();
+    }
+
+    function updateHud() {
+      if (!turn) return;
+      const elapsed = Math.max(1, turn.dur - turn.left);
+      const wpm = Math.max(0, Math.round((turn.okChars / 5) / (elapsed / 60)));
+      const acc = turn.typedChars > 0 ? Math.min(100, Math.round((turn.okChars / turn.typedChars) * 100)) : 100;
+      document.getElementById("hudTime").textContent = `${turn.left}s`;
+      document.getElementById("hudWpm").textContent = wpm;
+      document.getElementById("hudAcc").textContent = `${acc}%`;
+      document.getElementById("hudWords").textContent = `${turn.correctWords} / ${turn.pool.length}`;
+    }
+
+    function endTurn() {
+      clearInterval(timerId);
+      const box = document.getElementById("typeBox");
+      if (box.value.trim().length > 0) submitWord(box.value.trim());
+
+      const mins = Math.max(1, turn.dur) / 60;
+      const wpm = Math.max(0, Math.round((turn.okChars / 5) / mins));
+      const acc = turn.typedChars > 0 ? Math.min(100, Math.round((turn.okChars / turn.typedChars) * 100)) : 0;
+
+      const minWpm = turn.lang === "th" ? settings.thMinWpm : settings.enMinWpm;
+      const minAcc = turn.lang === "th" ? settings.thMinAcc : settings.enMinAcc;
+      const passed = wpm >= minWpm && acc >= minAcc;
+      const score = passed ? Number((wpm * (acc / 100)).toFixed(2)) : 0;
+
+      const m = relay.members[relay.idx];
+      m.done = true;
+      m.passed = passed;
+      m.wpm = wpm;
+      m.acc = acc;
+      m.correctWords = turn.correctWords;
+      m.score = score;
+
+      turn = null;
+      renderRelayStrip();
+
+      document.getElementById("typingScreen").classList.add("hidden");
+      document.getElementById("memberResultScreen").classList.remove("hidden");
+
+      document.getElementById("mResultBadge").innerHTML = passed
+        ? `<span class="badge badge-pass">ผ่านเกณฑ์! ได้รับแต้ม</span>`
+        : `<span class="badge badge-fail">ไม่ผ่านเกณฑ์ (0 แต้ม)</span>`;
+      document.getElementById("mResultTitle").textContent = `คนที่ ${m.order}: ${m.name}`;
+      document.getElementById("mWpm").textContent = wpm;
+      document.getElementById("mAcc").textContent = `${acc}%`;
+      document.getElementById("mWords").textContent = m.correctWords;
+      document.getElementById("mScore").textContent = score.toFixed(2);
+      document.getElementById("mResultDesc").textContent = passed
+        ? `ผ่านเกณฑ์ (≥ ${minWpm} WPM & ≥ ${minAcc}%)`
+        : `ไม่ถึงเกณฑ์ขั้นต่ำ (ต้อง ≥ ${minWpm} WPM และ ≥ ${minAcc}%) จึงได้ 0 แต้ม`;
+
+      const last = relay.idx >= relay.members.length - 1;
+      document.getElementById("btnNextTurn").textContent = last ? "📊 ดูคะแนนเฉลี่ยกลุ่ม" : `➡️ คนที่ ${relay.idx + 2}`;
+    }
+
+    function nextTurnOrFinish() {
+      if (relay.idx < relay.members.length - 1) {
+        relay.idx += 1;
+        showReadyScreen();
+      } else {
+        finishGroup();
+      }
+    }
+
+    function finishGroup() {
+      document.getElementById("memberResultScreen").classList.add("hidden");
+      document.getElementById("groupSummaryScreen").classList.remove("hidden");
+
+      const sum = relay.members.reduce((a, b) => a + b.score, 0);
+      const avg = Number((sum / relay.members.length).toFixed(2));
+      const passCnt = relay.members.filter((m) => m.passed).length;
+
+      document.getElementById("sumGroupName").textContent = relay.groupName;
+      document.getElementById("sumFormula").textContent =
+        `รวมแต้ม ${sum.toFixed(2)} ÷ ${relay.members.length} คน (ผ่านเกณฑ์ ${passCnt}/${relay.members.length} คน)`;
+      document.getElementById("sumAvg").textContent = avg.toFixed(2);
+
+      document.getElementById("sumTableBody").innerHTML = relay.members.map((m) => `
+        <tr>
+          <td>คนที่ ${m.order}</td>
+          <td><strong>${esc(m.name)}</strong></td>
+          <td>${m.lang === "th" ? "🇹🇭 ไทย" : "🇬🇧 ENG"}</td>
+          <td class="font-mono">${m.wpm}</td>
+          <td class="font-mono">${m.acc}%</td>
+          <td>${m.passed ? `<span class="badge badge-pass">ผ่าน</span>` : `<span class="badge badge-fail">0 แต้ม</span>`}</td>
+          <td class="font-mono"><strong>${m.score.toFixed(2)}</strong></td>
+        </tr>
+      `).join("");
+
+      teams.push({
+        id: "g_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        teamName: relay.groupName,
+        memberCount: relay.members.length,
+        passedCount: passCnt,
+        totalScore: Number(sum.toFixed(2)),
+        avgScore: avg,
+        timestamp: new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }),
+        members: relay.members.map((m) => ({
+          order: m.order,
+          name: m.name,
+          lang: m.lang,
+          passed: m.passed,
+          wpm: m.wpm,
+          accuracy: m.acc,
+          correctWords: m.correctWords,
+          score: m.score
+        }))
+      });
+      persist();
+      toast("บันทึกคะแนนกลุ่มเรียบร้อยแล้ว");
+    }
+
+    function backToRegistration() {
+      relay = null;
+      document.getElementById("groupName").value = "";
+      [0, 1, 2, 3].forEach((i) => {
+        const el = document.getElementById("mName_" + i);
+        if (el) el.value = "";
+      });
+      document.getElementById("relayCard").classList.add("hidden");
+      document.getElementById("regCard").classList.remove("hidden");
+    }
+
+    function switchLbTab(tab) {
+      document.getElementById("lbBtnTeams").classList.toggle("active-pill", tab === "teams");
+      document.getElementById("lbBtnSolo").classList.toggle("active-pill", tab === "solo");
+      document.getElementById("lbTeamsWrap").classList.toggle("hidden", tab !== "teams");
+      document.getElementById("lbSoloWrap").classList.toggle("hidden", tab !== "solo");
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const sortedTeams = [...teams].sort((a, b) => b.avgScore - a.avgScore);
+      document.getElementById("lbTeamsBody").innerHTML = sortedTeams.length === 0
+        ? `<tr><td colspan="7" class="muted" style="text-align:center;">ยังไม่มีข้อมูลกลุ่ม</td></tr>`
+        : sortedTeams.map((t, i) => `
+          <tr>
+            <td class="font-mono">#${i + 1}</td>
+            <td><strong>${esc(t.teamName)}</strong></td>
+            <td>${t.memberCount} คน</td>
+            <td>${t.passedCount}/${t.memberCount}</td>
+            <td class="font-mono">${Number(t.totalScore).toFixed(2)}</td>
+            <td class="font-mono" style="color:var(--gold); font-weight:700;">${Number(t.avgScore).toFixed(2)}</td>
+            <td class="muted">${esc(t.timestamp || "")}</td>
+          </tr>
+        `).join("");
+
+      const passedSolo = [];
+      teams.forEach((t) => {
+        (t.members || []).forEach((m) => {
+          if (m.passed) {
+            passedSolo.push({ name: m.name, group: t.teamName, lang: m.lang, wpm: m.wpm, acc: m.accuracy ?? m.acc ?? 0, score: m.score });
+          }
+        });
+      });
+      passedSolo.sort((a, b) => b.score - a.score);
+
+      document.getElementById("lbSoloBody").innerHTML = passedSolo.length === 0
+        ? `<tr><td colspan="7" class="muted" style="text-align:center;">ยังไม่มีผู้ผ่านเกณฑ์</td></tr>`
+        : passedSolo.map((p, i) => `
+          <tr>
+            <td class="font-mono">#${i + 1}</td>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td>${esc(p.group)}</td>
+            <td>${p.lang === "th" ? "🇹🇭 ไทย" : "🇬🇧 ENG"}</td>
+            <td class="font-mono">${p.wpm}</td>
+            <td class="font-mono">${p.acc}%</td>
+            <td class="font-mono" style="color:var(--success); font-weight:700;">${Number(p.score).toFixed(2)}</td>
+          </tr>
+        `).join("");
+    }
+
+    function checkStaffPin() {
+      if (document.getElementById("staffPin").value.trim() === settings.pin) {
+        document.getElementById("staffPin").value = "";
+        document.getElementById("staffAuthBox").classList.add("hidden");
+        document.getElementById("staffControls").classList.remove("hidden");
+      } else {
+        toast("รหัส PIN ไม่ถูกต้อง");
+      }
+    }
+
+    function saveThresholds() {
+      settings.thMinWpm = Math.max(1, parseInt(document.getElementById("setThWpm").value, 10) || 20);
+      settings.thMinAcc = Math.min(100, Math.max(1, parseInt(document.getElementById("setThAcc").value, 10) || 85));
+      settings.enMinWpm = Math.max(1, parseInt(document.getElementById("setEnWpm").value, 10) || 25);
+      settings.enMinAcc = Math.min(100, Math.max(1, parseInt(document.getElementById("setEnAcc").value, 10) || 85));
+      persist();
+      renderThresholdBar();
+      toast("บันทึกเกณฑ์ผ่านแล้ว");
+    }
+
+    function addCampWord() {
+      const lang = document.getElementById("addWordLang").value;
+      const difficulty = document.getElementById("addWordDiff").value;
+      const raw = document.getElementById("addWordText").value;
+      const parts = raw.split(/[,
+]+/).map((s) => s.trim()).filter(Boolean);
+      if (!parts.length) {
+        toast("กรุณาพิมพ์คำศัพท์ก่อนครับ");
+        return;
+      }
+      parts.forEach((word) => customWords.push({ lang, difficulty, word }));
+      document.getElementById("addWordText").value = "";
+      persist();
+      toast(`เพิ่ม ${parts.length} คำแล้ว`);
+    }
+
+    function exportCsv() {
+      if (!teams.length) {
+        toast("ยังไม่มีคะแนนให้ส่งออกครับ");
+        return;
+      }
+      const rows = [["กลุ่ม", "เฉลี่ยกลุ่ม", "คนที่", "ชื่อ", "ภาษา", "WPM", "แม่นยำ", "ผ่านเกณฑ์", "แต้ม"]];
+      teams.forEach((t) => {
+        (t.members || []).forEach((m) => {
+          rows.push([t.teamName, t.avgScore, m.order, m.name, m.lang, m.wpm, m.accuracy ?? m.acc ?? 0, m.passed ? "PASS" : "FAIL", m.score]);
+        });
+      });
+      const csv = "﻿" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "camptype-scores.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (ui.light) document.body.classList.add("light-mode");
+      document.getElementById("soundBtn").textContent = ui.sound ? "🔊" : "🔇";
+      document.getElementById("themeBtn").textContent = ui.light ? "🌙" : "☀️";
+      renderThresholdBar();
+      renderMemberInputs();
+
+      const box = document.getElementById("typeBox");
+      box.addEventListener("input", (e) => {
+        if (!turn || turn.left <= 0) return;
+        const val = e.target.value;
+        if (val.endsWith(" ")) {
+          const w = val.trim();
+          if (w) submitWord(w);
+          e.target.value = "";
+          drawWord("");
+          updateHud();
+          return;
+        }
+        drawWord(val);
+        updateHud();
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (!turn || turn.left <= 0) return;
+        if (e.key.length === 1 && e.key !== " ") {
+          playClick(turn.word[box.value.length] !== e.key);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
